@@ -1,42 +1,91 @@
-# Sistema de Agendamento de Campo de Futebol
+# ⚽ Reserva Campo
 
-Este projeto tem como objetivo desenvolver um **sistema para agendamento de campos de futebol**, permitindo que usuários possam reservar horários de forma simples e organizada.
+[![CI - Build & Tests](https://github.com/Viniciuss2004/reservacampo/actions/workflows/ci.yml/badge.svg)](https://github.com/Viniciuss2004/reservacampo/actions/workflows/ci.yml)
 
-O projeto ainda está em fase inicial de desenvolvimento e **novas funcionalidades serão adicionadas futuramente**, incluindo melhorias no sistema de reservas, gerenciamento de horários e possíveis integrações.
+Sistema web para reserva de quadras esportivas. Permite cadastrar usuários e quadras e fazer reservas, evitando que dois clientes ocupem a mesma quadra no mesmo horário.
 
-Este repositório será atualizado conforme o progresso do desenvolvimento.
+![Tela inicial do Reserva Campo](docs/inicio.jpg)
 
-## ⚙️ Configurando variáveis de ambiente no IntelliJ IDEA
+## Funcionalidades
 
-1. No topo da IDE, clique no seletor de configuração (ao lado do botão ▶ Run) e selecione **Edit Configurations...**
+- Cadastro, edição e exclusão de usuários e quadras (futebol, futsal, basquete, vôlei e tênis)
+- Criação, edição, cancelamento e exclusão de reservas
+- Bloqueio de reservas com conflito de horário na mesma quadra
+- Cálculo automático do valor com base na duração e no preço por hora
+- Consulta de reservas por usuário ou por quadra
+- Tratamento centralizado de erros da API
 
-2. No painel esquerdo, selecione sua aplicação Spring Boot.
+## Tecnologias
 
-3. Clique em `modify options`.
+| Camada | Tecnologias |
+| --- | --- |
+| **Back-end** | Java 21, Spring Boot, Spring Data JPA, Bean Validation, Lombok, Maven |
+| **Front-end** | React 19, TypeScript, Vite, React Router |
+| **Banco de dados** | PostgreSQL (aplicação) e H2 (testes) |
+| **Testes** | JUnit, Vitest, Testing Library e Cucumber |
+| **CI** | GitHub Actions |
 
-4. Localize o campo **Environment variables** e clique no ícone 📁 à direita do campo.
+## Como rodar
 
-5. Na janela que abrir, clique em **+** e adicione cada variável:
+**Pré-requisitos:** Java 21, Node.js 22 ou superior e PostgreSQL.
 
-```env
-DB_URL_POSTGRES=jdbc:postgresql://localhost:5432/nome_do_banco
-DB_USER_POSTGRES=postgres
-DB_PASSWORD=sua_senha
+1. Clone o repositório:
+
+   ```bash
+   git clone https://github.com/Viniciuss2004/reservacampo.git
+   cd reservacampo
+   ```
+
+2. Crie um banco no PostgreSQL e defina as variáveis de ambiente:
+
+   | Variável | Exemplo |
+   | --- | --- |
+   | `DB_URL_POSTGRES` | `jdbc:postgresql://localhost:5432/reservacampo` |
+   | `DB_USER_POSTGRES` | `postgres` |
+   | `DB_PASSWORD` | a senha do seu banco |
+
+3. Inicie o back-end:
+
+   ```bash
+   ./mvnw spring-boot:run
+   ```
+
+4. No Windows, o front-end inicia junto com o back-end. Em outros sistemas, rode em outro terminal:
+
+   ```bash
+   cd src/main/frontend
+   npm install
+   npm run dev
+   ```
+
+5. Acesse `http://localhost:5173`.
+
+## API
+
+| Recurso | Endpoints |
+| --- | --- |
+| **Usuários** | `GET`, `POST` em `/api/usuarios` · `GET`, `PUT`, `DELETE` em `/api/usuarios/{id}` |
+| **Quadras** | `GET`, `POST` em `/api/quadras` · `GET`, `PUT`, `DELETE` em `/api/quadras/{id}` |
+| **Reservas** | `GET`, `POST` em `/api/reservas` · `GET`, `PUT`, `DELETE` em `/api/reservas/{id}` |
+| **Cancelamento** | `PATCH /api/reservas/{id}/cancelar` |
+| **Filtros** | `GET /api/reservas/usuario/{usuarioId}` · `GET /api/reservas/quadra/{quadraId}` |
+
+## Testes
+
+```bash
+# back-end
+./mvnw test -Dspring.profiles.active=test
+
+# front-end
+cd src/main/frontend
+npm test
+npx cucumber-js features/
 ```
 
-⚠️ **Substitua** `nome_do_banco`, `postgres` e `sua_senha` pelos valores reais do seu ambiente.
+## Autores
 
-5. Clique em **OK → Apply → OK**.
+Projeto desenvolvido em equipe por [Vinicius Custódio](https://github.com/Viniciuss2004) e Ian Pires.
 
-6. Rode a aplicação normalmente. O Spring Boot irá injetar os valores automaticamente.
+## Licença
 
-## Status do Projeto
-
-🚧 Em desenvolvimento
-
-## Atualizações Futuras
-
-* Sistema de cadastro de usuários
-* Agendamento de horários
-* Gerenciamento de campos disponíveis
-* Melhorias na interface e novas funcionalidades
+Distribuído sob a licença MIT. Veja o arquivo [LICENSE](LICENSE).
