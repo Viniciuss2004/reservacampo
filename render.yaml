@@ -1,0 +1,21 @@
+# Configuração do deploy na Render
+services:
+  - type: web
+    name: reserva-campo
+    runtime: docker
+    plan: free
+    region: virginia
+    healthCheckPath: /api/configuracao
+    envVars:
+      # A Render pede estes valores no painel; eles não ficam no repositório
+      - key: DB_URL_POSTGRES
+        sync: false
+      - key: DB_USER_POSTGRES
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      # Apaga o banco ao iniciar e a cada hora, e recria dados fictícios
+      - key: DEMONSTRACAO
+        value: "true"
+      - key: SPRING_JPA_SHOW_SQL
+        value: "false"
