@@ -2,6 +2,7 @@ package br.com.reservacampo.exception;
 
 import br.com.reservacampo.dto.ErrorResponseDTO;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -52,6 +53,23 @@ public class GlobalExceptionHandler {
                 .path(request.getRequestURI())
                 .build();
         return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    }
+
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponseDTO> handleDataIntegrity(DataIntegrityViolationException ex,
+                                                                HttpServletRequest request) {
+        boolean exclusao = "DELETE".equals(request.getMethod());
+        HttpStatus status = exclusao ? HttpStatus.CONFLICT : HttpStatus.BAD_REQUEST;
+        ErrorResponseDTO error = ErrorResponseDTO.builder()
+                .timestamp(LocalDateTime.now())
+                .status(status.value())
+                .erro(exclusao ? "Registro em uso" : "Dados inválidos")
+                .mensagem(exclusao
+                        ? "Não é possível excluir porque há reservas vinculadas. Exclua as reservas antes"
+                        : "Os dados informados não puderam ser salvos")
+                .path(request.getRequestURI())
+                .build();
+        return ResponseEntity.status(status).body(error);
     }
 
     @ExceptionHandler(HorarioInvalidoException.class)

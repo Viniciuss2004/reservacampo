@@ -1,4 +1,5 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import Gerenciar from '../../src/view/Gerenciar';
 import { BrowserRouter } from 'react-router-dom';
@@ -70,5 +71,21 @@ describe('Componente Gerenciar', () => {
             expect(screen.getByText(/AGENDADA/i)).toBeInTheDocument();
         }, { timeout: 3000 });
     });
-});
 
+    it('mostra o motivo quando a exclusão é recusada', async () => {
+        const buscar = globalThis.fetch;
+        globalThis.fetch = vi.fn().mockImplementation((url, opcoes) =>
+            opcoes?.method === 'DELETE'
+                ? Promise.resolve({ ok: false, json: async () => ({ mensagem: 'Há reservas vinculadas' }) })
+                : buscar(url)
+        );
+        renderWithRouter(<Gerenciar />);
+
+        const linha = (await screen.findByText('Arena Leste')).closest('tr')!;
+        const botoes = within(linha).getAllByRole('button');
+        await userEvent.click(botoes[botoes.length - 1]);
+        await userEvent.click(screen.getByRole('button', { name: 'Confirmar' }));
+
+        expect(await screen.findByText('Há reservas vinculadas')).toBeInTheDocument();
+    });
+});
