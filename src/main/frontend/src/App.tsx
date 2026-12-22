@@ -10,7 +10,7 @@ import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 function App() {
   return (
     <BrowserRouter>
-      <div className="landing-container">
+      <div className="landing-container app">
         <AvisoDemonstracao />
         <header>
           <div className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
