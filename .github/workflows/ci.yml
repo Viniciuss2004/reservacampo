@@ -34,3 +34,22 @@ jobs:
           name: test-reports
           path: target/surefire-reports/
 
+  docker:
+    runs-on: ubuntu-latest
+    env:
+      # Valores usados só durante a execução do CI
+      DB_PASSWORD: senha-do-ci
+      DEMONSTRACAO: "true"
+    steps:
+      - name: Checkout do código
+        uses: actions/checkout@v4
+
+      - name: Subir a aplicação e o PostgreSQL com Docker Compose
+        run: docker compose up --build --detach
+
+      - name: Testar a aplicação
+        run: bash .github/teste-app.sh http://localhost:8080
+
+      - name: Mostrar logs em caso de falha
+        if: failure()
+        run: docker compose logs --tail 200
