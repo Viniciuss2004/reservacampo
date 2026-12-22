@@ -4,6 +4,10 @@
 
 Sistema web para reserva de quadras esportivas. Permite cadastrar usuários e quadras e fazer reservas, evitando que dois clientes ocupem a mesma quadra no mesmo horário.
 
+**[Acessar o site de demonstração](https://reserva-campo.onrender.com)**
+
+> Os dados são fictícios e voltam ao estado inicial a cada hora; não cadastre dados reais. A hospedagem é gratuita e pausa o site sem acessos, então a primeira abertura pode levar de 1 a 3 minutos.
+
 ![Tela inicial do Reserva Campo](docs/inicio.jpg)
 
 ## Funcionalidades
@@ -23,7 +27,7 @@ Sistema web para reserva de quadras esportivas. Permite cadastrar usuários e qu
 | **Front-end** | React 19, TypeScript, Vite, React Router |
 | **Banco de dados** | PostgreSQL (aplicação) e H2 (testes) |
 | **Testes** | JUnit, Vitest, Testing Library e Cucumber |
-| **CI e deploy** | GitHub Actions, Docker e Docker Compose |
+| **CI e deploy** | GitHub Actions, Docker, Docker Compose, Render e Neon (PostgreSQL) |
 
 ## Como rodar com Docker
 
