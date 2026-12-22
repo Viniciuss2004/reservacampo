@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: reservacampo
+      POSTGRES_USER: reservacampo
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+    volumes:
+      - dados-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U reservacampo"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL_POSTGRES: jdbc:postgresql://db:5432/reservacampo
+      DB_USER_POSTGRES: reservacampo
+      DB_PASSWORD: ${DB_PASSWORD:?Defina DB_PASSWORD no arquivo .env}
+      # true apaga o banco ao iniciar e a cada hora, e recria dados fictícios
+      DEMONSTRACAO: ${DEMONSTRACAO:-false}
+    ports:
+      - "8080:8080"
+
+volumes:
+  dados-postgres:

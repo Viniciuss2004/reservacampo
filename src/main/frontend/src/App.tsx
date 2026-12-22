@@ -4,12 +4,14 @@ import CadastroUsuario from './view/CadastroUsuario';
 import CadastroReserva from './view/CadastroReserva';
 import CadastroQuadra from './view/CadastroQuadra';
 import Gerenciar from './view/Gerenciar';
+import AvisoDemonstracao from './components/AvisoDemonstracao';
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
 function App() {
   return (
     <BrowserRouter>
       <div className="landing-container">
+        <AvisoDemonstracao />
         <header>
           <div className="logo" style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">

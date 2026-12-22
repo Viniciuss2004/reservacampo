@@ -23,9 +23,35 @@ Sistema web para reserva de quadras esportivas. Permite cadastrar usuários e qu
 | **Front-end** | React 19, TypeScript, Vite, React Router |
 | **Banco de dados** | PostgreSQL (aplicação) e H2 (testes) |
 | **Testes** | JUnit, Vitest, Testing Library e Cucumber |
-| **CI** | GitHub Actions |
+| **CI e deploy** | GitHub Actions, Docker e Docker Compose |
 
-## Como rodar
+## Como rodar com Docker
+
+A forma mais simples: sobe o site e o PostgreSQL juntos.
+
+1. Clone o repositório e entre na pasta:
+
+   ```bash
+   git clone https://github.com/Viniciuss2004/reservacampo.git
+   cd reservacampo
+   ```
+
+2. Crie um arquivo `.env` na raiz do projeto:
+
+   ```properties
+   DB_PASSWORD=escolha-uma-senha
+   DEMONSTRACAO=true
+   ```
+
+   Com `DEMONSTRACAO=true`, o site começa com dados fictícios. **O banco é apagado ao iniciar e a cada hora.** Remova a linha para manter o que você cadastrar.
+
+3. Suba os containers e acesse `http://localhost:8080`:
+
+   ```bash
+   docker compose up --build
+   ```
+
+## Como rodar sem Docker
 
 **Pré-requisitos:** Java 21, Node.js 22 ou superior e PostgreSQL.
 

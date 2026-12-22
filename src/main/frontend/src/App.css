@@ -398,3 +398,26 @@ footer {
 .inline-input:focus {
   border-color: #27ae60;
 }
+
+/* ---------------- AVISO DE DEMONSTRAÇÃO ---------------- */
+.aviso-demonstracao {
+  padding: 10px 20px;
+  background: #fef3c7;
+  color: #78350f;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+/* ---------------- CELULAR ---------------- */
+@media (max-width: 700px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  header nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

@@ -105,7 +105,7 @@ const CadastroReserva = () => {
         setFormData({ quadraId: '', usuarioId: '', dataHoraInicio: '', dataHoraFim: '' });
       } else {
         const errorData = await response.json().catch(() => ({}));
-        showToast('erro', errorData.message || 'Erro ao agendar. Verifique os dados e horários.');
+        showToast('erro', errorData.mensagem || 'Erro ao agendar. Verifique os dados e horários.');
       }
     } catch (error) {
       showToast('erro', 'Erro de conexão com o servidor.');

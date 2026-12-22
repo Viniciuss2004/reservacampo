@@ -140,6 +140,9 @@ const Gerenciar = () => {
         if(res.ok) {
           setUsuarios(p => p.filter(u => u.id !== id));
           fetchData();
+        } else {
+          const erro = await res.json().catch(() => null);
+          showToast('erro', erro?.mensagem || 'Não foi possível excluir o registro.');
         }
         fecharModal();
       }
@@ -155,6 +158,9 @@ const Gerenciar = () => {
         if(res.ok) {
           setQuadras(p => p.filter(q => q.id !== id));
           fetchData();
+        } else {
+          const erro = await res.json().catch(() => null);
+          showToast('erro', erro?.mensagem || 'Não foi possível excluir o registro.');
         }
         fecharModal();
       }
@@ -170,6 +176,9 @@ const Gerenciar = () => {
         if(res.ok) {
           setReservas(p => p.filter(r => r.id !== id));
           fetchData();
+        } else {
+          const erro = await res.json().catch(() => null);
+          showToast('erro', erro?.mensagem || 'Não foi possível excluir o registro.');
         }
         fecharModal();
       }

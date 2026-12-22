@@ -79,7 +79,7 @@ const CadastroUsuario = () => {
         setFormData({ nome: '', email: '', telefone: '' });
       } else {
         const errorData = await response.json().catch(() => ({}));
-        showToast('erro', errorData.message || 'Erro ao cadastrar usuário. Verifique os dados.');
+        showToast('erro', errorData.mensagem || 'Erro ao cadastrar usuário. Verifique os dados.');
       }
     } catch (error) {
       showToast('erro', 'Erro de conexão com o servidor.');

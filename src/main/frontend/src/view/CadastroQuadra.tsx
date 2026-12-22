@@ -75,7 +75,7 @@ const CadastroQuadra = () => {
         setFormData({ nome: '', tipo: '', localizacao: '', precoHora: '' });
       } else {
         const errorData = await response.json().catch(() => ({}));
-        showToast('erro', errorData.message || 'Erro ao cadastrar a quadra. Verifique os dados.');
+        showToast('erro', errorData.mensagem || 'Erro ao cadastrar a quadra. Verifique os dados.');
       }
     } catch (error) {
       showToast('erro', 'Erro de conexão com o servidor.');
